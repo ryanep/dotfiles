@@ -1,32 +1,37 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 {{ if eq .chezmoi.os "linux" -}}
-
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
 {{ end -}}
-
-source $(brew --prefix)/share/antigen/antigen.zsh
-
-# Homebrew
+: ${HOMEBREW_PREFIX:=$(brew --prefix)}
 export HOMEBREW_BUNDLE_FILE="$HOME/.brewfile"
 export HOMEBREW_BUNDLE_NO_LOCK=true
 export HOMEBREW_NO_ANALYTICS=1
 
-# Antigen
-antigen use oh-my-zsh
-antigen bundle zsh-users/zsh-completions
-antigen bundle zsh-users/zsh-syntax-highlighting
-antigen bundle zsh-users/zsh-autosuggestions
-antigen theme romkatv/powerlevel10k
-antigen apply
+HISTFILE=$HOME/.zsh_history
+HISTSIZE=50000
+SAVEHIST=10000
+setopt share_history hist_ignore_dups hist_ignore_space
 
-# Asdf
-. $(brew --prefix)/opt/asdf/libexec/asdf.sh
+typeset -U fpath
+fpath=("${HOMEBREW_PREFIX}/share/zsh-completions" $fpath)
+autoload -Uz compinit
+compinit
 
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+_git_prompt() {
+  local state branch
+  # The first line names the branch; any further lines indicate changes.
+  state=$(LC_ALL=C git --no-optional-locks status --porcelain=v1 \
+    --branch --no-ahead-behind --untracked-files=normal 2>/dev/null) || return 0
+  branch=${state%%$'\n'*}
+  branch=${branch#\#\# }
+  branch=${branch%%...*}
+  branch=${branch#No commits yet on }
+  [[ $branch == 'HEAD (no branch)' ]] && branch=HEAD
+  print -nr -- " %F{green}${branch//\%/%%}%f"
+  [[ $state == *$'\n'* ]] && print -nr -- ' %F{yellow}*%f'
+}
+
+setopt prompt_subst
+PROMPT='%F{blue}%~%f$(_git_prompt) %(?.%F{green}.%F{red})❯%f '
+
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
