@@ -10,8 +10,8 @@ Dotfiles is a personal machine configuration, currently supporting macOS and Fed
 
 ## Features
 
-- Zsh
-- p10k theme
+- Zsh with autosuggestions, completions, syntax highlighting and a native Git prompt
+  (`*` indicates staged, unstaged or untracked changes)
 - Vim
 - Git
 - asdf

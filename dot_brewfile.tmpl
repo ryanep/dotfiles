@@ -1,10 +1,14 @@
+brew "asdf"
+brew "zsh-autosuggestions"
+brew "zsh-completions"
+brew "zsh-syntax-highlighting"
+
+{{ if eq .chezmoi.os "darwin" -}}
 tap "homebrew/cask"
 tap "homebrew/cask-fonts"
 tap "homebrew/cask-versions"
 tap "jakehilborn/jakehilborn"
 
-brew "antigen"
-brew "asdf"
 brew "docker"
 brew "git"
 brew "gnupg"
@@ -28,3 +32,4 @@ cask "oversight"
 cask "spotify"
 cask "visual-studio-code"
 cask "iina"
+{{ end -}}
