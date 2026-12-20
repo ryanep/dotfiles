@@ -6,15 +6,12 @@ export HOMEBREW_BUNDLE_FILE="$HOME/.brewfile"
 export HOMEBREW_BUNDLE_NO_LOCK=true
 export HOMEBREW_NO_ANALYTICS=1
 
-# Homebrew's current asdf uses shims directly.
-typeset -U path fpath
-path=("${ASDF_DATA_DIR:-$HOME/.asdf}/shims" $path)
-
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=50000
 SAVEHIST=10000
 setopt share_history hist_ignore_dups hist_ignore_space
 
+typeset -U fpath
 fpath=("${HOMEBREW_PREFIX}/share/zsh-completions" $fpath)
 autoload -Uz compinit
 compinit

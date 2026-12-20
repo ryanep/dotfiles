@@ -14,7 +14,6 @@ Dotfiles is a personal machine configuration, currently supporting macOS and Fed
   (`*` indicates staged, unstaged or untracked changes)
 - Vim
 - Git
-- asdf
 - GPG
 - Homebrew
 
